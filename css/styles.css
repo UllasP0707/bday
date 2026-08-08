@@ -371,7 +371,12 @@ img { max-width: 100%; display: block; }
 .poster__photo {
   height: 100%; width: auto; max-width: 60cqw;
   object-fit: contain; object-position: bottom;
-  filter: drop-shadow(0 18px 34px rgba(0,0,0,.22));
+  /* Soft, mostly-ambient shadow. A strong offset one turns the flat bottom
+     crop into a visible grey band. */
+  filter: drop-shadow(0 4px 22px rgba(0,0,0,.16));
+  /* Dissolve the last sliver so the straight crop reads as intentional. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 94%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 94%, transparent 100%);
 }
 
 /* shown until a real cutout is dropped in */

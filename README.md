@@ -46,6 +46,15 @@ Best results with a photo where she's standing, roughly head-to-thigh, facing th
 camera — the composition assumes a vertical subject anchored to the bottom edge.
 Until the file exists, the poster shows a dashed placeholder telling you what to add.
 
+**Crop the transparent padding off before using it.** Background removers usually
+keep the original canvas size, leaving a wide empty margin around the subject. The
+layout sizes the *image*, not the person, so that padding makes her render small
+and float low in the frame. The current `poster.png` was trimmed from 374×666 to
+246×446 for exactly this reason — she now fills 98% of her own frame.
+
+If you swap in a different photo and she looks small, that's why. Crop it tight to
+her outline in Preview and re-export.
+
 Poster text lives in `CONFIG.poster`. Set `theme: "dark"` if you'd rather it blend
 into the rest of the site than stand out as a white card, and `bigLines` controls
 how the giant word breaks across lines.
