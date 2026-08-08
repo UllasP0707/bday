@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- Keep this page out of search engines. -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+
+<title>A Website</title>
+<meta name="description" content="Nothing to see here.">
+<meta name="theme-color" content="#0b0710">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="is-locked">
+
+<!-- Confetti lives here, above everything, click-through. -->
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<!-- ============ 1. THE DOOR ============ -->
+<section id="gate" class="gate">
+  <div class="gate__box">
+    <div class="gate__lock" aria-hidden="true">🔒</div>
+    <h1 class="gate__title">This is not for you.</h1>
+    <p class="gate__sub">Unless it is. Prove it.</p>
+
+    <p id="gate-riddle" class="gate__riddle"></p>
+
+    <form id="gate-form" class="gate__form" autocomplete="off">
+      <input id="gate-input" class="gate__input" type="text"
+             placeholder="answer here" aria-label="Passphrase"
+             autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button class="gate__btn" type="submit">Enter</button>
+    </form>
+
+    <p id="gate-error" class="gate__error" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ============ 2. FAKE BOOT SEQUENCE ============ -->
+<section id="boot" class="boot" hidden>
+  <div class="boot__inner">
+    <pre id="boot-log" class="boot__log"></pre>
+    <div class="boot__bar"><div id="boot-fill" class="boot__fill"></div></div>
+    <p id="boot-pct" class="boot__pct">0%</p>
+  </div>
+</section>
+
+<!-- ============ THE SITE ============ -->
+<main id="site" hidden>
+
+  <!-- ---- HERO ---- -->
+  <header class="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <p class="hero__kicker">Emergency broadcast</p>
+    <h1 class="hero__name" id="hero-name"></h1>
+    <p class="hero__sub" id="hero-sub"></p>
+    <div class="hero__age">
+      <span id="hero-age" class="hero__age-num">0</span>
+      <span class="hero__age-lbl">years of this</span>
+    </div>
+    <div class="hero__actions">
+      <button class="btn btn--primary" id="btn-confetti">More confetti</button>
+      <button class="btn" id="btn-song">Play the song</button>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">scroll ↓</div>
+  </header>
+
+  <!-- ---- CERTIFICATE ---- -->
+  <section class="section reveal" id="sec-cert">
+    <div class="cert">
+      <div class="cert__border">
+        <p class="cert__title" id="cert-title"></p>
+        <p class="cert__body" id="cert-body"></p>
+        <div class="cert__foot">
+          <div class="cert__sig">
+            <span class="cert__sig-line"></span>
+            <span class="cert__sig-name" id="cert-signer"></span>
+          </div>
+          <div class="cert__seal" id="cert-seal"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---- STATS ---- -->
+  <section class="section reveal">
+    <h2 class="h2">The data<span class="dot">.</span></h2>
+    <p class="lede">Independently gathered. Not up for debate.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <!-- ---- ROAST LIST ---- -->
+  <section class="section reveal">
+    <h2 class="h2">Things about you<span class="dot">.</span></h2>
+    <p class="lede">A complete and legally binding list.</p>
+    <ol class="reasons" id="reasons"></ol>
+  </section>
+
+  <!-- ---- QUIZ ---- -->
+  <section class="section reveal">
+    <h2 class="h2">How well do you know<span class="dot">... you?</span></h2>
+    <p class="lede">Low stakes. Extremely high embarrassment potential.</p>
+    <div class="quiz" id="quiz"></div>
+    <div class="quiz__result" id="quiz-result" hidden>
+      <p class="quiz__score" id="quiz-score"></p>
+      <p class="quiz__verdict" id="quiz-verdict"></p>
+      <button class="btn" id="quiz-retry">Run it back</button>
+    </div>
+  </section>
+
+  <!-- ---- RUNAWAY BUTTON ---- -->
+  <section class="section reveal">
+    <div class="runaway" id="runaway">
+      <h2 class="h2 h2--center" id="runaway-q"></h2>
+      <div class="runaway__pad" id="runaway-pad">
+        <button class="btn btn--primary" id="btn-yes"></button>
+        <button class="btn btn--ghost runaway__no" id="btn-no"></button>
+      </div>
+      <p class="runaway__msg" id="runaway-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ---- COMPLIMENT MACHINE ---- -->
+  <section class="section reveal">
+    <h2 class="h2">The compliment machine<span class="dot">.</span></h2>
+    <p class="lede">Infinite supply. Press until satisfied. You won't be.</p>
+    <div class="machine">
+      <p class="machine__out" id="machine-out">Press the button.</p>
+      <button class="btn btn--primary" id="btn-compliment">Generate</button>
+      <p class="machine__count" id="machine-count"></p>
+    </div>
+  </section>
+
+  <!-- ---- SCRATCH CARD ---- -->
+  <section class="section reveal">
+    <h2 class="h2">Your actual gift<span class="dot">.</span></h2>
+    <p class="lede" id="scratch-prompt"></p>
+    <div class="scratch">
+      <div class="scratch__prize">
+        <p class="scratch__prize-main" id="scratch-prize"></p>
+        <p class="scratch__prize-sub" id="scratch-sub"></p>
+      </div>
+      <canvas id="scratch-canvas" class="scratch__canvas"></canvas>
+    </div>
+  </section>
+
+  <!-- ---- GALLERY ---- -->
+  <section class="section reveal">
+    <h2 class="h2">Evidence<span class="dot">.</span></h2>
+    <p class="lede">Submitted to the court. Tap to enlarge your own humiliation.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- ---- THE SINCERE ONE ---- -->
+  <section class="section section--letter reveal">
+    <div class="letter">
+      <p class="letter__tag">no jokes in this one</p>
+      <div id="letter-body"></div>
+      <p class="letter__signoff" id="letter-signoff"></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p id="footer-text"></p>
+    <button class="btn btn--ghost" id="btn-confetti-2">One more time</button>
+  </footer>
+</main>
+
+<!-- Lightbox for gallery -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox__close" id="lightbox-close" aria-label="Close">✕</button>
+  <img id="lightbox-img" alt="">
+  <p class="lightbox__cap" id="lightbox-cap"></p>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/confetti.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

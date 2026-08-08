@@ -1,0 +1,3 @@
+# Keep photos out of thumbnails/OS junk
+.DS_Store
+Thumbs.db

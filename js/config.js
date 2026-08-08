@@ -1,0 +1,205 @@
+/* ============================================================
+   THE ONLY FILE YOU NEED TO EDIT.
+   Everything marked TODO is a placeholder — swap in real stuff.
+   ============================================================ */
+
+const CONFIG = {
+
+  /* ---------- THE BASICS ---------- */
+
+  // Her name, as it should appear big and loud on screen.
+  name: "TODO_HER_NAME",
+
+  // What you actually call her. Used in the goofier lines.
+  nickname: "TODO_NICKNAME",
+
+  // Birthday in YYYY-MM-DD. Year matters — age is calculated from it.
+  birthDate: "2000-01-01", // TODO
+
+  /* ---------- THE DOOR ---------- */
+
+  // Passphrase to get in. Case and spaces are ignored.
+  // Pick something only she'd guess. Set to null to remove the gate entirely.
+  passphrase: "TODO_PASSPHRASE",
+
+  // The riddle/hint shown above the password box.
+  gateRiddle: "TODO: a question only she knows the answer to.", // e.g. "What did I call you the first time I texted you?"
+
+  // Shown when she gets it wrong. Gets funnier the more she fails.
+  gateWrong: [
+    "Nope. Try again.",
+    "Still no. Confidence was nice though.",
+    "That's three. I'm starting to worry.",
+    "Are you even the right person",
+    "Fine. Hint: it's the obvious one.",
+  ],
+
+  /* ---------- FAKE LOADING SCREEN ---------- */
+
+  bootLines: [
+    "Initializing birthday protocol...",
+    "Locating the birthday girl...",
+    "Target acquired. She's on her phone.",
+    "Calculating how great she is...",
+    "ERROR: number too large",
+    "Retrying with bigger number...",
+    "Loading compliments (4,271 found)",
+    "Loading her flaws (0 found)",
+    "Rechecking flaws... (ok, 1 found, hidden)",
+    "Warming up confetti cannons",
+    "Ready.",
+  ],
+
+  /* ---------- HERO ---------- */
+
+  // Little line under the giant name.
+  heroSub: "is somehow another year older and still winning",
+
+  /* ---------- CERTIFICATE ---------- */
+
+  certificate: {
+    title: "CERTIFICATE OF EXCELLENCE",
+    // {name} and {age} get replaced automatically.
+    body: "This certifies that {name} has successfully completed {age} full laps around the sun with elite form, minimal damage, and an unreasonable amount of charisma.",
+    // Signed by — keep it dumb.
+    signer: "The International Board of Her Being Great",
+    seal: "100% CERTIFIED",
+  },
+
+  /* ---------- FAKE STATS DASHBOARD ---------- */
+  // value = the number it counts up to. suffix = what goes after.
+
+  stats: [
+    { value: 100, suffix: "%",   label: "Objectively correct in arguments" },
+    { value: 0,   suffix: "",    label: "Bad outfits, all time" },
+    { value: 47,  suffix: "min", label: "Average time spent saying 'ok I'm leaving now'" },
+    { value: 9,   suffix: "/10", label: "Photos she deletes of herself that were fine" },
+    { value: 1,   suffix: "",    label: "Of her, globally. Verified." },
+    { value: 3,   suffix: "hrs", label: "TODO: something she does for way too long" },
+  ],
+
+  /* ---------- THE ROAST LIST ---------- */
+  // Affectionate jabs. Replace with real ones — the specific ones land hardest.
+
+  reasons: [
+    "You laugh at your own jokes before you finish them. Every time.",
+    "You say 'I'm not hungry' and then eat 60% of my food.",
+    "You have 4,000 unread notifications and zero anxiety about it.",
+    "TODO: a thing she does that is genuinely so her",
+    "TODO: her weirdest opinion, stated as fact",
+    "TODO: something she's dramatically bad at",
+    "TODO: her most repeated phrase",
+    "You're annoying about it. You're also right about it. Usually both.",
+  ],
+
+  /* ---------- QUIZ: HOW WELL DOES SHE KNOW HERSELF ---------- */
+  // correct = index of the right answer (0-based).
+
+  quiz: [
+    {
+      q: "TODO: What is her most-used emoji?",
+      options: ["TODO option A", "TODO option B", "TODO option C"],
+      correct: 0,
+      roast: "Everyone knew this. Even strangers know this.",
+    },
+    {
+      q: "TODO: How long does she actually take to get ready?",
+      options: ["10 minutes", "30 minutes", "A geological era"],
+      correct: 2,
+      roast: "Be honest with yourself.",
+    },
+    {
+      q: "TODO: What will she order, guaranteed, at any restaurant?",
+      options: ["TODO option A", "TODO option B", "TODO option C"],
+      correct: 0,
+      roast: "Predictable. Beloved. Both.",
+    },
+    {
+      q: "TODO: Which of these has she genuinely cried at?",
+      options: ["TODO option A", "TODO option B", "All of them"],
+      correct: 2,
+      roast: "It was all of them. It's always all of them.",
+    },
+  ],
+
+  // Results by score. Keys are how many she got right.
+  quizResults: {
+    0: "Zero. You don't know yourself at all. Somehow still iconic.",
+    1: "One out of four. You're a stranger in your own life.",
+    2: "Half. Respectable. Concerning. Both.",
+    3: "Almost. You know yourself better than most people know anything.",
+    4: "Perfect score. Terrifying. You're too self-aware, it's unsettling.",
+  },
+
+  /* ---------- THE UNCLICKABLE BUTTON ---------- */
+
+  runaway: {
+    question: "Be honest. Are you the best person alive?",
+    yes: "Obviously",
+    no: "No",
+    // Shown after she gives up chasing the No button.
+    surrender: "The 'No' button has been permanently disabled. Management's decision. Final.",
+  },
+
+  /* ---------- INFINITE COMPLIMENT GENERATOR ---------- */
+  // Randomly combines: opener + adjective + noun. Add as many as you want.
+
+  compliments: {
+    openers: [
+      "Scientifically speaking, you are a",
+      "Independent studies confirm you are a",
+      "The government has classified you as a",
+      "Against all odds, you remain a",
+      "Nine out of ten experts agree: you are a",
+      "It has been peer-reviewed. You are a",
+    ],
+    adjectives: [
+      "devastating", "unreasonably competent", "criminally charming",
+      "structurally sound", "aggressively lovable", "top-shelf",
+      "federally protected", "limited-edition", "concerningly attractive",
+      "TODO_ADJECTIVE",
+    ],
+    nouns: [
+      "human being", "menace", "national treasure", "problem (good kind)",
+      "situation", "phenomenon", "unit of pure serotonin",
+      "argument for the existence of good things", "TODO_NOUN",
+    ],
+  },
+
+  /* ---------- SCRATCH CARD ---------- */
+
+  scratch: {
+    prompt: "Scratch here. It's a real prize.",
+    // What's underneath.
+    prize: "TODO: the actual gift / plan / promise",
+    subPrize: "Redeemable immediately. No expiry. No take-backs.",
+  },
+
+  /* ---------- PHOTO GALLERY ---------- */
+  // Drop images into the img/ folder and put the filenames here.
+  // Captions are the whole joke — make them mean.
+
+  gallery: [
+    { src: "img/1.jpg", caption: "TODO: a caption that will make her say 'DELETE THAT'" },
+    { src: "img/2.jpg", caption: "TODO caption" },
+    { src: "img/3.jpg", caption: "TODO caption" },
+    { src: "img/4.jpg", caption: "TODO caption" },
+    { src: "img/5.jpg", caption: "TODO caption" },
+    { src: "img/6.jpg", caption: "TODO caption" },
+  ],
+
+  /* ---------- THE ACTUAL SINCERE PART ---------- */
+  // The one section with no jokes. Each string is a paragraph.
+
+  letter: [
+    "TODO: Here's where you stop being funny for thirty seconds.",
+    "TODO: Say the thing you'd never say out loud. Say what she's like to be around. Say what she's better at than she thinks she is.",
+    "TODO: Keep it short. Short hits harder.",
+  ],
+
+  letterSignoff: "Happy birthday.", // TODO: sign it however you want
+
+  /* ---------- FOOTER ---------- */
+
+  footer: "Built by hand. No template. Suspicious amount of effort.",
+};
