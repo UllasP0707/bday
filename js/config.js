@@ -55,6 +55,47 @@ const CONFIG = {
   // Little line under the giant name.
   heroSub: "is somehow another year older and still winning",
 
+  /* ---------- THE POSTER ---------- */
+  // The layered-typography piece: giant word behind, her photo cut out in
+  // front, name and title tucked around her.
+  //
+  // IMPORTANT: `photo` must be a PNG with the background REMOVED (transparent),
+  // otherwise she'll sit in a rectangle and the layering effect is lost.
+  // On macOS: right-click the image in Finder > Quick Actions > Remove Background.
+  // Or use remove.bg / Canva / Photoshop. Export as .png, not .jpg.
+
+  poster: {
+    photo: "img/poster.png",
+
+    // Small letter-spaced word above.
+    kicker: "HAPPY",
+
+    // The giant word behind her, one array item per line.
+    bigLines: ["BIRTH", "DAY"],
+
+    // Leave null to reuse `name` from up top.
+    posterName: null,
+
+    // Bottom-right title block. Make it a running joke, not a real job title.
+    roleSmall: "TODO: tiny line above",   // e.g. "Certified Menace"
+    roleBig: "TODO: title",               // e.g. "Chief Nap Officer"
+
+    // The quote block at the bottom. THIS is where her catchphrase goes —
+    // the thing she says constantly. Put the line itself in quoteTitle and
+    // the commentary underneath.
+    quoteTitle: "TODO: the thing she always says",
+    quoteLines: [
+      "TODO: context for it, or how often she says it.",
+      "TODO: one more line.",
+    ],
+
+    // Small footer line inside the poster.
+    url: "TODO_HER_NAME, est. 2000",
+
+    // "light" matches the reference. "dark" blends into the rest of the site.
+    theme: "light",
+  },
+
   /* ---------- CERTIFICATE ---------- */
 
   certificate: {

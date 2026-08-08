@@ -316,6 +316,125 @@ img { max-width: 100%; display: block; }
 }
 
 /* ===========================================================
+   POSTER
+   Everything inside scales from the poster's own width (cqw),
+   so the whole composition holds together at any size.
+   =========================================================== */
+
+.poster {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff;
+  color: #111;
+  font-family: var(--sans);
+  box-shadow: 0 40px 90px -40px rgba(0,0,0,.85);
+}
+
+.poster--dark {
+  background: #0f0a15;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* small letter-spaced word up top */
+.poster__kicker {
+  position: absolute; top: 13%; left: 0; right: 0;
+  text-align: center; z-index: 2;
+  font-size: 4.4cqw; font-weight: 400;
+  letter-spacing: .52em; text-indent: .52em; /* indent re-centres the tracking */
+}
+
+/* the giant word she stands in front of */
+.poster__big {
+  position: absolute; top: 17%; left: 0; right: 0;
+  text-align: center; z-index: 1;
+  font-size: 27cqw; font-weight: 800; line-height: .84;
+  letter-spacing: -.02em;
+  color: #e7e7e7;
+  user-select: none;
+}
+.poster--dark .poster__big { color: rgba(255,255,255,.07); }
+
+/* the cutout — sits above the type, below nothing */
+.poster__photo-slot {
+  position: absolute; z-index: 3;
+  left: 50%; transform: translateX(-50%);
+  bottom: 24%; height: 58%;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.poster__photo {
+  height: 100%; width: auto; max-width: 60cqw;
+  object-fit: contain; object-position: bottom;
+  filter: drop-shadow(0 18px 34px rgba(0,0,0,.22));
+}
+
+/* shown until a real cutout is dropped in */
+.poster__photo-missing {
+  height: 100%; aspect-ratio: 3 / 4;
+  display: grid; place-content: center; text-align: center; gap: .6em;
+  padding: 1em;
+  border: 2px dashed rgba(0,0,0,.22);
+  border-radius: 1em;
+  font-family: var(--mono); font-size: 2.4cqw; line-height: 1.5;
+  color: rgba(0,0,0,.5);
+  background: rgba(0,0,0,.03);
+}
+.poster--dark .poster__photo-missing {
+  border-color: rgba(255,255,255,.25); color: var(--ink-dim); background: rgba(255,255,255,.04);
+}
+
+/* her name, deliberately tucked behind the photo like the reference */
+.poster__name {
+  position: absolute; left: 6%; top: 56%; z-index: 2;
+  font-size: 3.2cqw; font-weight: 800; letter-spacing: .05em;
+  white-space: nowrap;
+}
+
+/* Title block, bottom right. Sits ABOVE the photo (z-index 4) so it stays
+   readable no matter how wide the cutout turns out to be. */
+.poster__role {
+  position: absolute; right: 5%; top: 62%; z-index: 4;
+  max-width: 40cqw;
+  text-align: right; line-height: 1.25;
+}
+.poster__role span { display: block; font-size: 2cqw; }
+.poster__role strong {
+  display: block; font-size: 4cqw; font-weight: 700; letter-spacing: -.01em;
+  border-bottom: .18cqw solid currentColor; padding-bottom: .12em;
+}
+
+/* quote block with the oversized punctuation */
+.poster__quote {
+  position: absolute; left: 9%; right: 9%; bottom: 11%; z-index: 4;
+  text-align: center;
+}
+.poster__quote::before,
+.poster__quote::after {
+  position: absolute; z-index: -1;
+  font-family: var(--serif); font-weight: 900;
+  font-size: 14cqw; line-height: 1; color: #e2e2e2;
+}
+.poster__quote::before { content: "\201C"; left: -3%; top: -42%; }
+.poster__quote::after  { content: "\201D"; right: -2%; bottom: -60%; }
+.poster--dark .poster__quote::before,
+.poster--dark .poster__quote::after { color: rgba(255,255,255,.09); }
+
+.poster__quote-title { font-size: 3.1cqw; font-weight: 700; margin-bottom: .5em; }
+.poster__quote p.qline { font-size: 2.35cqw; line-height: 1.55; }
+
+.poster__url {
+  position: absolute; left: 0; right: 0; bottom: 4%; z-index: 2;
+  text-align: center; font-size: 2.1cqw;
+  letter-spacing: .22em; text-indent: .22em;
+}
+
+/* ===========================================================
    STATS
    =========================================================== */
 

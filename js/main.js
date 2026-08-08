@@ -150,6 +150,7 @@ function countUp(el, target, duration = 1400, suffix = '') {
    =========================================================== */
 
 function buildAll() {
+  buildPoster();
   buildCertificate();
   buildStats();
   buildReasons();
@@ -160,6 +161,36 @@ function buildAll() {
   buildGallery();
   buildLetter();
   $('#footer-text').textContent = CONFIG.footer;
+}
+
+/* ---- poster ---- */
+function buildPoster() {
+  const p = CONFIG.poster;
+
+  // Section is optional — drop `poster` from the config and it disappears.
+  if (!p) { $('#sec-poster').remove(); return; }
+
+  if (p.theme === 'dark') $('#poster').classList.add('poster--dark');
+
+  $('#poster-kicker').textContent = p.kicker;
+  $('#poster-big').innerHTML = p.bigLines.map((l) => `<div>${l}</div>`).join('');
+  $('#poster-name').textContent = (p.posterName || CONFIG.name).toUpperCase();
+  $('#poster-role-small').textContent = p.roleSmall;
+  $('#poster-role-big').textContent = p.roleBig;
+  $('#poster-quote-title').textContent = p.quoteTitle;
+  $('#poster-quote-lines').innerHTML = p.quoteLines.map((l) => `<p class="qline">${l}</p>`).join('');
+  $('#poster-url').textContent = p.url;
+
+  const img = $('#poster-photo');
+  img.alt = CONFIG.name;
+  img.addEventListener('error', () => {
+    // No cutout yet — say exactly what's needed instead of showing a broken icon.
+    const slot = $('#poster-photo-slot');
+    slot.innerHTML =
+      '<div class="poster__photo-missing"><div style="font-size:6cqw">✂️</div>' +
+      `<div>add a background-removed<br>PNG at<br><b>${p.photo}</b></div></div>`;
+  });
+  img.src = p.photo;
 }
 
 /* ---- certificate ---- */
