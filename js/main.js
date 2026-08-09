@@ -11,15 +11,35 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- age from birthdate ---------- */
-function ageFrom(dateStr) {
-  const b = new Date(dateStr + 'T00:00:00');
-  const now = new Date();
-  let age = now.getFullYear() - b.getFullYear();
-  const monthDiff = now.getMonth() - b.getMonth();
-  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < b.getDate())) age--;
+
+/**
+ * Today's calendar date in a given IANA timezone, as plain numbers.
+ * Using the viewer's own clock would turn her a year older at their midnight,
+ * which is hours off from hers.
+ */
+function calendarDateIn(tz, now = new Date()) {
+  let parts;
+  try {
+    parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
+    }).formatToParts(now);
+  } catch {
+    // Unknown zone name — fall back to the viewer's clock rather than break.
+    return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+  }
+  const val = (type) => Number(parts.find((p) => p.type === type).value);
+  return { y: val('year'), m: val('month'), d: val('day') };
+}
+
+function ageFrom(dateStr, tz, now = new Date()) {
+  const [by, bm, bd] = dateStr.split('-').map(Number);
+  const { y, m, d } = calendarDateIn(tz || Intl.DateTimeFormat().resolvedOptions().timeZone, now);
+  let age = y - by;
+  if (m < bm || (m === bm && d < bd)) age--;
   return age;
 }
-const AGE = ageFrom(CONFIG.birthDate);
+
+const AGE = ageFrom(CONFIG.birthDate, CONFIG.timezone);
 
 /* ===========================================================
    1. THE GATE

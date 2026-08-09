@@ -15,10 +15,20 @@ The essentials, at minimum:
 | Field | What it is |
 | --- | --- |
 | `name` | Her name — appears giant on the hero |
-| `nickname` | What you actually call her |
 | `birthDate` | `YYYY-MM-DD`. Her age is calculated from this |
+| `timezone` | Whose clock decides when the age ticks over (see below) |
 | `passphrase` | The answer to the riddle at the door. Set to `null` to remove the gate |
 | `gateRiddle` | The question only she can answer |
+
+### The age ticks over on *her* clock
+
+`birthDate` drives the hero counter and the certificate, and it updates itself —
+no editing needed on the day.
+
+`timezone` decides *when*. It's set to `Asia/Kolkata`, so she turns 24 at midnight
+IST. Without it the site would use whatever clock the viewer's device is on: from
+the US that's 9.5 hours behind, so the page would still say 23 for most of her
+actual birthday. Change it to her IANA zone if she ever moves.
 
 Then the fun parts: `stats`, `reasons`, `quiz`, `compliments`, `scratch`, `gallery`, `letter`.
 

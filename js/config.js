@@ -8,23 +8,25 @@ const CONFIG = {
   /* ---------- THE BASICS ---------- */
 
   // Her name, as it should appear big and loud on screen.
-  name: "TODO_HER_NAME",
-
-  // What you actually call her. Used in the goofier lines.
-  nickname: "TODO_NICKNAME",
+  name: "YASHASWINI",
 
   // Birthday in YYYY-MM-DD. Year matters — age is calculated from it.
   // Reads 23 until 14 Aug, then flips to 24 on the day by itself.
   birthDate: "2002-08-14",
 
+  // Whose clock decides when the age flips. She's in India, so the site turns
+  // her 24 at midnight IST — not at midnight wherever the viewer happens to be.
+  // Any IANA zone name works ("America/New_York", "Europe/London", ...).
+  timezone: "Asia/Kolkata",
+
   /* ---------- THE DOOR ---------- */
 
   // Passphrase to get in. Case and spaces are ignored.
   // Pick something only she'd guess. Set to null to remove the gate entirely.
-  passphrase: "TODO_PASSPHRASE",
+  passphrase: "roopa",
 
   // The riddle/hint shown above the password box.
-  gateRiddle: "TODO: a question only she knows the answer to.", // e.g. "What did I call you the first time I texted you?"
+  gateRiddle: "Before you were Yashaswini, what were you?",
 
   // Shown when she gets it wrong. Gets funnier the more she fails.
   gateWrong: [
@@ -81,12 +83,9 @@ const CONFIG = {
     roleSmall: "Diagnoses you unprompted",
     roleBig: "Doctor",
 
-    // Her catchphrase, and the commentary under it.
+    // Her catchphrase. Leave quoteLines empty to let it stand on its own.
     quoteTitle: "What what time what what happens ohh happen eyy happenuuu......",
-    quoteLines: [
-      "Nobody has ever known what this means.",
-      "Everybody can do the voice.",
-    ],
+    quoteLines: [],
 
     // Small footer line inside the poster.
     url: "est. 14 August 2002",
@@ -125,9 +124,9 @@ const CONFIG = {
     "You laugh at your own jokes before you finish them. Every time.",
     "You say 'I'm not hungry' and then eat 60% of my food.",
     "You have 4,000 unread notifications and zero anxiety about it.",
-    "You went to medical school and still google your own symptoms at 2am.",
+    "A whole doctor who will not go to a doctor. You'll put it off for weeks and call it fine.",
     "\"What what time what what happens ohh happen eyy happenuuu......\" — you, constantly, meaning nothing.",
-    "You'll diagnose a stranger in a queue but ignore your own fever for a week.",
+    "The headaches. Here's to a year with far fewer of them, and to you actually getting them looked at.",
     "TODO: her weirdest opinion, stated as fact",
     "TODO: something she's dramatically bad at",
     "You're annoying about it. You're also right about it. Usually both.",
