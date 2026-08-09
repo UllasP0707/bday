@@ -14,7 +14,8 @@ const CONFIG = {
   nickname: "TODO_NICKNAME",
 
   // Birthday in YYYY-MM-DD. Year matters — age is calculated from it.
-  birthDate: "2000-01-01", // TODO
+  // Reads 23 until 14 Aug, then flips to 24 on the day by itself.
+  birthDate: "2002-08-14",
 
   /* ---------- THE DOOR ---------- */
 
@@ -76,21 +77,19 @@ const CONFIG = {
     // Leave null to reuse `name` from up top.
     posterName: null,
 
-    // Bottom-right title block. Make it a running joke, not a real job title.
-    roleSmall: "TODO: tiny line above",   // e.g. "Certified Menace"
-    roleBig: "TODO: title",               // e.g. "Chief Nap Officer"
+    // Bottom-right title block.
+    roleSmall: "Diagnoses you unprompted",
+    roleBig: "Doctor",
 
-    // The quote block at the bottom. THIS is where her catchphrase goes —
-    // the thing she says constantly. Put the line itself in quoteTitle and
-    // the commentary underneath.
-    quoteTitle: "TODO: the thing she always says",
+    // Her catchphrase, and the commentary under it.
+    quoteTitle: "What what time what what happens ohh happen eyy happenuuu......",
     quoteLines: [
-      "TODO: context for it, or how often she says it.",
-      "TODO: one more line.",
+      "Nobody has ever known what this means.",
+      "Everybody can do the voice.",
     ],
 
     // Small footer line inside the poster.
-    url: "TODO_HER_NAME, est. 2000",
+    url: "est. 14 August 2002",
 
     // "light" matches the reference. "dark" blends into the rest of the site.
     theme: "light",
@@ -116,7 +115,7 @@ const CONFIG = {
     { value: 47,  suffix: "min", label: "Average time spent saying 'ok I'm leaving now'" },
     { value: 9,   suffix: "/10", label: "Photos she deletes of herself that were fine" },
     { value: 1,   suffix: "",    label: "Of her, globally. Verified." },
-    { value: 3,   suffix: "hrs", label: "TODO: something she does for way too long" },
+    { value: 0,   suffix: "",    label: "Times she has taken her own medical advice" },
   ],
 
   /* ---------- THE ROAST LIST ---------- */
@@ -126,10 +125,11 @@ const CONFIG = {
     "You laugh at your own jokes before you finish them. Every time.",
     "You say 'I'm not hungry' and then eat 60% of my food.",
     "You have 4,000 unread notifications and zero anxiety about it.",
-    "TODO: a thing she does that is genuinely so her",
+    "You went to medical school and still google your own symptoms at 2am.",
+    "\"What what time what what happens ohh happen eyy happenuuu......\" — you, constantly, meaning nothing.",
+    "You'll diagnose a stranger in a queue but ignore your own fever for a week.",
     "TODO: her weirdest opinion, stated as fact",
     "TODO: something she's dramatically bad at",
-    "TODO: her most repeated phrase",
     "You're annoying about it. You're also right about it. Usually both.",
   ],
 

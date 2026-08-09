@@ -365,7 +365,8 @@ img { max-width: 100%; display: block; }
 .poster__photo-slot {
   position: absolute; z-index: 3;
   left: 50%; transform: translateX(-50%);
-  bottom: 24%; height: 58%;
+  /* Sits high enough to clear a two-line quote underneath. */
+  bottom: 27%; height: 55%;
   display: flex; align-items: flex-end; justify-content: center;
 }
 .poster__photo {
@@ -430,7 +431,10 @@ img { max-width: 100%; display: block; }
 .poster--dark .poster__quote::before,
 .poster--dark .poster__quote::after { color: rgba(255,255,255,.09); }
 
-.poster__quote-title { font-size: 3.1cqw; font-weight: 700; margin-bottom: .5em; }
+.poster__quote-title {
+  font-size: 2.9cqw; font-weight: 700; line-height: 1.35; margin-bottom: .5em;
+  text-wrap: balance; /* evens out a long catchphrase across two lines */
+}
 .poster__quote p.qline { font-size: 2.35cqw; line-height: 1.55; }
 
 .poster__url {
