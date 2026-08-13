@@ -113,7 +113,7 @@ const CONFIG = {
   stats: [
     { value: 5,   suffix: "hrs", label: "On her phone the night before an exam" },
     { value: 11,  suffix: "hrs", label: "Slept, given half a chance" },
-    { value: 9,   suffix: "",    label: "Alarms set. All of them ignored." },
+    { value: 100, suffix: "",    label: "Calls made to wake her up. Still slept." },
     { value: 0,   suffix: "",    label: "Times she's taken her own medical advice" },
     { value: 100, suffix: "%",   label: "Chance the coffee is cold" },
     { value: 1,   suffix: "",    label: "Of her. That's the entire supply." },
@@ -124,9 +124,8 @@ const CONFIG = {
 
   reasons: [
     "A whole doctor who will not go to a doctor. You'll put it off for weeks and call it fine.",
-    "\"What what time what what happens ohh happen eyy happenuuu......\" — you, constantly, meaning nothing.",
-    "You will sleep through nine alarms and then blame the alarms.",
-    "Hot coffee arrives and your whole face changes. You think you're hiding it. You're not.",
+    "\"What what time what what happens ohh happen eyy happenuuu......\" — you, constantly. Not nothing. Destiny.",
+    "You sleep through everything and then blame the phone for being on silent.",
     "Anything involving numbers goes straight to me. You don't even pretend anymore.",
     "You said you don't like gifts, which is a very convenient thing to say in August.",
     "You'll stay up till 3am on your phone the night before an exam and still do fine, which is honestly the most annoying part.",
@@ -155,18 +154,18 @@ const CONFIG = {
       roastWrong: "Four hours. You wake up confused about what day it is. Every time.",
     },
     {
-      q: "Someone hands you a hot coffee. What does your face do?",
-      options: ["Nothing, I'm normal about it", "Politely waits for it to cool", "Visible betrayal"],
+      q: "\"What what time what what happens ohh happen eyy happenuuu......\" — what does it mean?",
+      options: ["Nothing at all", "Even you don't know", "Destiny"],
       correct: 2,
-      roastRight: "Correct. Hot coffee is a personal insult and cold coffee is a personality.",
-      roastWrong: "Your face does the thing. It has always done the thing.",
+      roastRight: "Correct. It was never nothing.",
+      roastWrong: "Wrong. It's destiny. Obviously.",
     },
     {
-      q: "How many alarms are on your phone right now?",
-      options: ["One, like an adult", "Three or four", "Nine, and I sleep through all of them"],
+      q: "How do you actually wake up in the morning?",
+      options: ["An alarm, like a normal person", "Sunlight and good habits", "He calls me. Repeatedly."],
       correct: 2,
-      roastRight: "Nine alarms. Zero effect. Genuinely one of medicine's great unsolved problems.",
-      roastWrong: "It's nine. I have seen the screen. You sleep through all nine.",
+      roastRight: "Correct. No alarms. Just me, calling, until it works.",
+      roastWrong: "It's me. It has always been me. About a hundred times.",
     },
   ],
 
@@ -174,7 +173,7 @@ const CONFIG = {
   quizResults: {
     0: "Zero out of four. You slept through a quiz about yourself. On brand.",
     1: "One. And I'd bet everything it wasn't the maths one.",
-    2: "Half. Roughly the success rate of your alarms.",
+    2: "Half. About the same hit rate as me calling you in the morning.",
     3: "Three out of four. Suspiciously good. Did you use the calculator?",
     4: "Perfect score. You know exactly who you are and you've chosen this. Respect.",
   },
@@ -232,7 +231,7 @@ const CONFIG = {
   gallery: [
     { src: "img/1.jpg", caption: "You asked me to delete this one. I didn't." },
     { src: "img/2.jpg", caption: "Asleep. Obviously." },
-    { src: "img/3.jpg", caption: "The cold coffee is just out of frame." },
+    { src: "img/3.jpg", caption: "Caught mid-sentence. As always." },
     { src: "img/4.jpg", caption: "This is the face. You know the one." },
     { src: "img/5.jpg", caption: "No idea what was happening here. Never explained it." },
     { src: "img/6.jpg", caption: "Peak you." },
