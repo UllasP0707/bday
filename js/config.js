@@ -1,6 +1,8 @@
 /* ============================================================
    THE ONLY FILE YOU NEED TO EDIT.
-   Everything marked TODO is a placeholder — swap in real stuff.
+   All the words on the site live here. Nothing is a placeholder
+   any more — but it's all written in my voice, not yours, so
+   change anything that doesn't sound like you or isn't true.
    ============================================================ */
 
 const CONFIG = {
@@ -30,33 +32,33 @@ const CONFIG = {
 
   // Shown when she gets it wrong. Gets funnier the more she fails.
   gateWrong: [
-    "Nope. Try again.",
-    "Still no. Confidence was nice though.",
-    "That's three. I'm starting to worry.",
-    "Are you even the right person",
-    "Fine. Hint: it's the obvious one.",
+    "No.",
+    "Still no.",
+    "That's three. This is getting worrying.",
+    "Are you even the right person?",
+    "Fine. Hint: it's what you used to be called.",
   ],
 
   /* ---------- FAKE LOADING SCREEN ---------- */
 
   bootLines: [
-    "Initializing birthday protocol...",
-    "Locating the birthday girl...",
-    "Target acquired. She's on her phone.",
-    "Calculating how great she is...",
-    "ERROR: number too large",
-    "Retrying with bigger number...",
-    "Loading compliments (4,271 found)",
-    "Loading her flaws (0 found)",
-    "Rechecking flaws... (ok, 1 found, hidden)",
-    "Warming up confetti cannons",
+    "Starting up...",
+    "Looking for the birthday girl...",
+    "Found her. She's asleep.",
+    "Attempting to wake subject...",
+    "Attempt failed.",
+    "Trying again in 20 minutes...",
+    "Loading compliments (20 found)",
+    "Loading her flaws...",
+    "Still loading her flaws...",
+    "Giving up on that one.",
     "Ready.",
   ],
 
   /* ---------- HERO ---------- */
 
   // Little line under the giant name.
-  heroSub: "is somehow another year older and still winning",
+  heroSub: "is another year older and still asleep",
 
   /* ---------- THE POSTER ---------- */
   // The layered-typography piece: giant word behind, her photo cut out in
@@ -99,37 +101,36 @@ const CONFIG = {
   certificate: {
     title: "CERTIFICATE OF EXCELLENCE",
     // {name} and {age} get replaced automatically.
-    body: "This certifies that {name} has successfully completed {age} full laps around the sun with elite form, minimal damage, and an unreasonable amount of charisma.",
+    body: "This is to certify that {name} has completed {age} years, most of them asleep, and is hereby cleared to continue.",
     // Signed by — keep it dumb.
-    signer: "The International Board of Her Being Great",
-    seal: "100% CERTIFIED",
+    signer: "Signed, someone with no authority to sign this",
+    seal: "NOT A REAL DOCUMENT",
   },
 
   /* ---------- FAKE STATS DASHBOARD ---------- */
   // value = the number it counts up to. suffix = what goes after.
 
   stats: [
-    { value: 100, suffix: "%",   label: "Objectively correct in arguments" },
-    { value: 0,   suffix: "",    label: "Bad outfits, all time" },
-    { value: 47,  suffix: "min", label: "Average time spent saying 'ok I'm leaving now'" },
-    { value: 9,   suffix: "/10", label: "Photos she deletes of herself that were fine" },
-    { value: 1,   suffix: "",    label: "Of her, globally. Verified." },
-    { value: 0,   suffix: "",    label: "Times she has taken her own medical advice" },
+    { value: 5,   suffix: "hrs", label: "On her phone the night before an exam" },
+    { value: 11,  suffix: "hrs", label: "Slept, given half a chance" },
+    { value: 9,   suffix: "",    label: "Alarms set. All of them ignored." },
+    { value: 0,   suffix: "",    label: "Times she's taken her own medical advice" },
+    { value: 100, suffix: "%",   label: "Chance the coffee is cold" },
+    { value: 1,   suffix: "",    label: "Of her. That's the entire supply." },
   ],
 
   /* ---------- THE ROAST LIST ---------- */
   // Affectionate jabs. Replace with real ones — the specific ones land hardest.
 
   reasons: [
-    "You laugh at your own jokes before you finish them. Every time.",
-    "You say 'I'm not hungry' and then eat 60% of my food.",
-    "You have 4,000 unread notifications and zero anxiety about it.",
     "A whole doctor who will not go to a doctor. You'll put it off for weeks and call it fine.",
     "\"What what time what what happens ohh happen eyy happenuuu......\" — you, constantly, meaning nothing.",
+    "You will sleep through nine alarms and then blame the alarms.",
+    "Hot coffee arrives and your whole face changes. You think you're hiding it. You're not.",
+    "Anything involving numbers goes straight to me. You don't even pretend anymore.",
+    "You said you don't like gifts, which is a very convenient thing to say in August.",
+    "You'll stay up till 3am on your phone the night before an exam and still do fine, which is honestly the most annoying part.",
     "The headaches. Here's to a year with far fewer of them, and to you actually getting them looked at.",
-    "TODO: her weirdest opinion, stated as fact",
-    "TODO: something she's dramatically bad at",
-    "You're annoying about it. You're also right about it. Usually both.",
   ],
 
   /* ---------- QUIZ: HOW WELL DOES SHE KNOW HERSELF ---------- */
@@ -188,30 +189,32 @@ const CONFIG = {
     surrender: "The 'No' button has been permanently disabled. Management's decision. Final.",
   },
 
-  /* ---------- INFINITE COMPLIMENT GENERATOR ---------- */
-  // Randomly combines: opener + adjective + noun. Add as many as you want.
+  /* ---------- COMPLIMENT MACHINE ---------- */
+  // Whole lines, not word-salad. She sees every one before any repeats.
+  // Cut anything that isn't true and write it the way you'd actually say it.
 
-  compliments: {
-    openers: [
-      "Scientifically speaking, you are a",
-      "Independent studies confirm you are a",
-      "The government has classified you as a",
-      "Against all odds, you remain a",
-      "Nine out of ten experts agree: you are a",
-      "It has been peer-reviewed. You are a",
-    ],
-    adjectives: [
-      "devastating", "unreasonably competent", "criminally charming",
-      "structurally sound", "aggressively lovable", "top-shelf",
-      "federally protected", "limited-edition", "concerningly attractive",
-      "TODO_ADJECTIVE",
-    ],
-    nouns: [
-      "human being", "menace", "national treasure", "problem (good kind)",
-      "situation", "phenomenon", "unit of pure serotonin",
-      "argument for the existence of good things", "TODO_NOUN",
-    ],
-  },
+  compliments: [
+    "You fall asleep in about four minutes. I've never seen anything like it.",
+    "You remember small things people tell you and bring them up weeks later.",
+    "You're better at your job than you will ever admit out loud.",
+    "Your handwriting is genuinely terrible and I'd know it anywhere.",
+    "You are funny on purpose about half the time and by accident the rest.",
+    "You're the calm one when something actually goes wrong.",
+    "You take care of everyone before yourself. Every time. It's a problem.",
+    "Nobody says it like you do. Nobody has even tried.",
+    "You worked very hard for that degree and you talk about it like it just happened to you.",
+    "You laugh at stupid things and it is the best sound in the room.",
+    "You're kind to people who can't do anything for you.",
+    "You get up on four hours of sleep and still answer my messages.",
+    "You're stubborn in the exact way that gets things done.",
+    "You make being around you extremely easy.",
+    "You have never once made me feel like I was too much.",
+    "You'd drop everything for someone who needed you. You've done it.",
+    "You order the same cold coffee every time and you're right to.",
+    "You notice when someone's off before they've said anything.",
+    "You say you don't want anything and then you're happy for days.",
+    "You're the best part of a normal day.",
+  ],
 
   /* ---------- SCRATCH CARD ---------- */
 
@@ -227,26 +230,30 @@ const CONFIG = {
   // Captions are the whole joke — make them mean.
 
   gallery: [
-    { src: "img/1.jpg", caption: "TODO: a caption that will make her say 'DELETE THAT'" },
-    { src: "img/2.jpg", caption: "TODO caption" },
-    { src: "img/3.jpg", caption: "TODO caption" },
-    { src: "img/4.jpg", caption: "TODO caption" },
-    { src: "img/5.jpg", caption: "TODO caption" },
-    { src: "img/6.jpg", caption: "TODO caption" },
+    { src: "img/1.jpg", caption: "You asked me to delete this one. I didn't." },
+    { src: "img/2.jpg", caption: "Asleep. Obviously." },
+    { src: "img/3.jpg", caption: "The cold coffee is just out of frame." },
+    { src: "img/4.jpg", caption: "This is the face. You know the one." },
+    { src: "img/5.jpg", caption: "No idea what was happening here. Never explained it." },
+    { src: "img/6.jpg", caption: "Peak you." },
   ],
 
   /* ---------- THE ACTUAL SINCERE PART ---------- */
   // The one section with no jokes. Each string is a paragraph.
 
+  // Rewrite this in your own words — it's the one part that shouldn't
+  // sound like anyone but you. Short is better than long.
+
   letter: [
-    "TODO: Here's where you stop being funny for thirty seconds.",
-    "TODO: Say the thing you'd never say out loud. Say what she's like to be around. Say what she's better at than she thinks she is.",
-    "TODO: Keep it short. Short hits harder.",
+    "I'm not going to make this a big thing.",
+    "You spend all day looking after other people, and then you come home and do it again. You're not good at letting anyone do it back. I'd like to get better at making you.",
+    "I hope this year is a lighter one for you. Fewer headaches. More sleep than you strictly need. And you actually getting it checked when it isn't.",
+    "That's all. Go back to sleep.",
   ],
 
-  letterSignoff: "Happy birthday.", // TODO: sign it however you want
+  letterSignoff: "Happy birthday, Yashaswini.",
 
   /* ---------- FOOTER ---------- */
 
-  footer: "Built by hand. No template. Suspicious amount of effort.",
+  footer: "No template. Just me and too much free time.",
 };

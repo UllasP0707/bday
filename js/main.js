@@ -358,33 +358,47 @@ function buildRunaway() {
   });
 }
 
-/* ---- infinite compliment generator ---- */
+/* ---- compliment machine ---- */
 function buildMachine() {
   const out = $('#machine-out');
   const counter = $('#machine-count');
-  const c = CONFIG.compliments;
-  const total = c.openers.length * c.adjectives.length * c.nouns.length;
-  let clicks = 0;
-  let last = '';
+  const lines = CONFIG.compliments;
+  const total = lines.length;
 
-  counter.textContent = `${total.toLocaleString()} combinations available`;
+  let queue = [];
+  let last = null;
+  let seen = 0;
+
+  // Deal them out shuffled so she gets through all of them before any repeat.
+  function refill() {
+    queue = lines.slice();
+    for (let i = queue.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      [queue[i], queue[j]] = [queue[j], queue[i]];
+    }
+    // Don't let a reshuffle hand back the line she just read.
+    if (total > 1 && queue[queue.length - 1] === last) {
+      [queue[0], queue[queue.length - 1]] = [queue[queue.length - 1], queue[0]];
+    }
+  }
+  refill();
+
+  const remaining = () => `${total} of them. Press for another.`;
+  counter.textContent = remaining();
 
   $('#btn-compliment').addEventListener('click', () => {
-    let line;
-    // Don't repeat the same line twice in a row.
-    do { line = `${pick(c.openers)} ${pick(c.adjectives)} ${pick(c.nouns)}.`; }
-    while (line === last && total > 1);
-    last = line;
+    if (!queue.length) refill();
+    last = queue.pop();
 
-    out.textContent = line;
+    out.textContent = last;
     out.classList.remove('pop');
     void out.offsetWidth;
     out.classList.add('pop');
 
-    clicks++;
-    counter.textContent = clicks < 5
-      ? `${total.toLocaleString()} combinations available`
-      : `${clicks} generated. You can stop. (You won't.)`;
+    seen++;
+    counter.textContent = seen >= total
+      ? `That's all ${total}. Press it again anyway.`
+      : remaining();
   });
 }
 
