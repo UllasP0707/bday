@@ -600,7 +600,10 @@ img { max-width: 100%; display: block; }
    GALLERY
    =========================================================== */
 
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+/* Fixed column counts rather than auto-fit: six photos land as a clean 3x2
+   instead of 4+2 with a hole in the second row. */
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+@media (min-width: 40rem) { .gallery { grid-template-columns: repeat(3, 1fr); } }
 
 .shot {
   position: relative; aspect-ratio: 1;
@@ -608,7 +611,14 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--line);
   cursor: pointer; background: rgba(255,255,255,.04);
 }
-.shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s cubic-bezier(.2,.8,.3,1); }
+.shot img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  /* Full-body portraits in a square crop: bias upward so faces stay in frame
+     instead of being pushed against the top edge. */
+  object-position: 50% 25%;
+  transition: transform .4s cubic-bezier(.2,.8,.3,1);
+}
 .shot:hover img { transform: scale(1.08); }
 
 /* shown when the image file is missing */
