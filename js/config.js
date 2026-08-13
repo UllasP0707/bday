@@ -135,40 +135,47 @@ const CONFIG = {
   /* ---------- QUIZ: HOW WELL DOES SHE KNOW HERSELF ---------- */
   // correct = index of the right answer (0-based).
 
+  // `roastRight` / `roastWrong` let a question answer back differently.
+  // A plain `roast` still works if you want one line for both.
+
   quiz: [
     {
-      q: "TODO: What is her most-used emoji?",
-      options: ["TODO option A", "TODO option B", "TODO option C"],
-      correct: 0,
-      roast: "Everyone knew this. Even strangers know this.",
+      q: "No phone. No fingers. What is 7 × 8?",
+      options: ["54", "56", "I refuse to participate in this"],
+      correct: 1,
+      roastRight: "56. Correct. It took you a while and your lips moved, but correct.",
+      roastWrong: "It's 56. You prescribe actual medication. We've all agreed not to think about this.",
     },
     {
-      q: "TODO: How long does she actually take to get ready?",
-      options: ["10 minutes", "30 minutes", "A geological era"],
+      q: "You said you'd nap for 20 minutes. Realistically?",
+      options: ["20 minutes", "About an hour", "Four hours and a whole new personality"],
       correct: 2,
-      roast: "Be honest with yourself.",
+      roastRight: "Correct. The 20-minute nap has never once been 20 minutes.",
+      roastWrong: "Four hours. You wake up confused about what day it is. Every time.",
     },
     {
-      q: "TODO: What will she order, guaranteed, at any restaurant?",
-      options: ["TODO option A", "TODO option B", "TODO option C"],
-      correct: 0,
-      roast: "Predictable. Beloved. Both.",
-    },
-    {
-      q: "TODO: Which of these has she genuinely cried at?",
-      options: ["TODO option A", "TODO option B", "All of them"],
+      q: "Someone hands you a hot coffee. What does your face do?",
+      options: ["Nothing, I'm normal about it", "Politely waits for it to cool", "Visible betrayal"],
       correct: 2,
-      roast: "It was all of them. It's always all of them.",
+      roastRight: "Correct. Hot coffee is a personal insult and cold coffee is a personality.",
+      roastWrong: "Your face does the thing. It has always done the thing.",
+    },
+    {
+      q: "How many alarms are on your phone right now?",
+      options: ["One, like an adult", "Three or four", "Nine, and I sleep through all of them"],
+      correct: 2,
+      roastRight: "Nine alarms. Zero effect. Genuinely one of medicine's great unsolved problems.",
+      roastWrong: "It's nine. I have seen the screen. You sleep through all nine.",
     },
   ],
 
   // Results by score. Keys are how many she got right.
   quizResults: {
-    0: "Zero. You don't know yourself at all. Somehow still iconic.",
-    1: "One out of four. You're a stranger in your own life.",
-    2: "Half. Respectable. Concerning. Both.",
-    3: "Almost. You know yourself better than most people know anything.",
-    4: "Perfect score. Terrifying. You're too self-aware, it's unsettling.",
+    0: "Zero out of four. You slept through a quiz about yourself. On brand.",
+    1: "One. And I'd bet everything it wasn't the maths one.",
+    2: "Half. Roughly the success rate of your alarms.",
+    3: "Three out of four. Suspiciously good. Did you use the calculator?",
+    4: "Perfect score. You know exactly who you are and you've chosen this. Respect.",
   },
 
   /* ---------- THE UNCLICKABLE BUTTON ---------- */
@@ -209,10 +216,10 @@ const CONFIG = {
   /* ---------- SCRATCH CARD ---------- */
 
   scratch: {
-    prompt: "Scratch here. It's a real prize.",
+    prompt: "You said you don't like gifts. Scratch anyway.",
     // What's underneath.
-    prize: "TODO: the actual gift / plan / promise",
-    subPrize: "Redeemable immediately. No expiry. No take-backs.",
+    prize: "It's me. I'm the gift.",
+    subPrize: "Non-refundable. No exchanges. Conveniently already in your life.",
   },
 
   /* ---------- PHOTO GALLERY ---------- */

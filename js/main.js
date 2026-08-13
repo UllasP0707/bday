@@ -280,11 +280,15 @@ function buildQuiz() {
       else if (i === chosen) o.classList.add('wrong');
     });
 
+    // A question can answer back differently depending on how she did.
+    // `roast` alone still works as a single line for both.
+    const right = chosen === item.correct;
     const roast = card.querySelector('.qcard__roast');
-    roast.textContent = chosen === item.correct ? '✓ ' + item.roast : '✗ ' + item.roast;
+    roast.textContent = (right ? '✓ ' : '✗ ') +
+      ((right ? item.roastRight : item.roastWrong) || item.roast);
     roast.hidden = false;
 
-    if (chosen === item.correct) { score++; Confetti.burst({ n: 30, power: 8 }); }
+    if (right) { score++; Confetti.burst({ n: 30, power: 8 }); }
 
     if (++answered === CONFIG.quiz.length) showQuizResult(score);
   });
