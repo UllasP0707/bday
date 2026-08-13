@@ -229,12 +229,12 @@ const CONFIG = {
   // Captions are the whole joke — make them mean.
 
   gallery: [
-    { src: "img/1.jpeg", caption: "That thing behind your head is not a halo. You have argued otherwise." },
-    { src: "img/2.jpeg", caption: "Hands behind your back, trying to look innocent. It didn't work." },
-    { src: "img/3.jpeg", caption: "You said \"just take one\". This was number forty." },
-    { src: "img/4.jpeg", caption: "\"I don't like gifts.\" There is photographic evidence." },
-    { src: "img/5.jpeg", caption: "Full outfit, full effort, and this is the face I got." },
-    { src: "img/6.jpeg", caption: "You spotted the plant wall from across the room. We stopped." },
+    { src: "img/1.jpeg", caption: "Okay this one's my favourite." },
+    { src: "img/2.jpeg", caption: "You were laughing right before I took this." },
+    { src: "img/3.jpeg", caption: "I took about forty of these. You picked this one." },
+    { src: "img/4.jpeg", caption: "The roses. And you said you didn't want anything." },
+    { src: "img/5.jpeg", caption: "You told me to delete this one. I didn't." },
+    { src: "img/6.jpeg", caption: "We stopped for the plant wall. Obviously." },
   ],
 
   /* ---------- THE ACTUAL SINCERE PART ---------- */
