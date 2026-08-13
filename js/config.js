@@ -241,17 +241,30 @@ const CONFIG = {
   /* ---------- THE ACTUAL SINCERE PART ---------- */
   // The one section with no jokes. Each string is a paragraph.
 
-  // Rewrite this in your own words — it's the one part that shouldn't
-  // sound like anyone but you. Short is better than long.
+  // His words, pasted exactly as written. Kannada + emoji intentional —
+  // don't let an editor "fix" the spelling or the apostrophes.
+
+  letterTag: "from me",
 
   letter: [
-    "I'm not going to make this a big thing.",
-    "You spend all day looking after other people, and then you come home and do it again. You're not good at letting anyone do it back. I'd like to get better at making you.",
-    "I hope this year is a lighter one for you. Fewer headaches. More sleep than you strictly need. And you actually getting it checked when it isn't.",
-    "That's all. Go back to sleep.",
+    "ನಗುತ ನಗುತ ಬಾಳು ನೀನು ನೂರು ವರುಷಾ…..🫶🏻",
+    "Happiest birthday yashuuuuuuu 🎉",
+    "24 hagoyth nam madam(aunty) ge😂 - jokingg yaa",
+    "Nag nagtha iru, life alli nin yella achieve madu 👍 and madthiya and i’m damn sure about that 😤",
+    "And a huge thanks for bearing me and being a constant support 🫡 and how can I forget  MY LUCKY CHARM nivuuu ✨",
+    "And I never doubt about ur lucky charm effects on me… recent hagey nene nodidiya 🤗",
+    "And 👩‍⚕️ hagbitrii masth bidri free consultation nange 😅",
+    "Nxt idake settle hagdhe next level ge prepare hagbek, U have big dreams to achieve 🏆 Nin amma appa tej ajji n me we’ll support you go for it pakka nin madthiya, I celebrate n feel your success as mine dude 😁",
+    "And gift bagge jasthi tale kedsobeda chillaxx and ENJOYYYY",
+    "And take care of yourself maamuu, be healthy n fit nxt nam mam full fitness mode alli irthare",
+    "Nan bandilla antha ahh bejar madkobardhu",
+    "Barthini bandh nin joothe irthini - just give me some time maamuu",
+    "Once again Happy birthday to my lady 💃🏻",
+    "It’s your day and you’ve a great year ahead and baby GOA ge hogtha idhe masth enjoyy madd",
+    "It will be ur one of the best bday",
   ],
 
-  letterSignoff: "Happy birthday, Yashaswini.",
+  letterSignoff: "I love YU so much ❤️",
 
   /* ---------- FOOTER ---------- */
 

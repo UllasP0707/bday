@@ -15,9 +15,12 @@
   --line:      rgba(255,255,255,.10);
   --card:      rgba(255,255,255,.035);
 
-  --serif: "Fraunces", Georgia, serif;
-  --sans:  "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --mono:  "JetBrains Mono", ui-monospace, Menlo, monospace;
+  /* Kannada and emoji families are listed after the Latin ones so the browser
+     falls back per-glyph: Latin stays Fraunces/Grotesk, Kannada gets Noto. */
+  --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  --serif: "Fraunces", "Noto Sans Kannada", Georgia, serif, var(--emoji);
+  --sans:  "Space Grotesk", "Noto Sans Kannada", system-ui, -apple-system, sans-serif, var(--emoji);
+  --mono:  "JetBrains Mono", ui-monospace, Menlo, monospace, var(--emoji);
 
   --pad: clamp(1.25rem, 5vw, 4rem);
 }
@@ -657,9 +660,12 @@ img { max-width: 100%; display: block; }
 }
 .letter p.para {
   font-family: var(--serif);
-  font-size: clamp(1.15rem, 3.2vw, 1.5rem);
-  line-height: 1.65; margin-bottom: 1.5rem;
+  font-size: clamp(1.05rem, 2.9vw, 1.3rem);
+  line-height: 1.7; margin-bottom: 1.05rem;
+  /* It was typed as a message — keep the spacing he typed. */
+  white-space: pre-wrap;
 }
+.letter p.para:last-child { margin-bottom: 0; }
 .letter__signoff {
   font-family: var(--serif); font-weight: 900;
   font-size: clamp(1.5rem, 5vw, 2.2rem);

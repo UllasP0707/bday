@@ -527,7 +527,15 @@ function buildGallery() {
 
 /* ---- the sincere bit ---- */
 function buildLetter() {
-  $('#letter-body').innerHTML = CONFIG.letter.map((p) => `<p class="para">${p}</p>`).join('');
+  $('#letter-tag').textContent = CONFIG.letterTag || '';
+  // textContent, not innerHTML: his message is plain text and must not be
+  // parsed as markup.
+  $('#letter-body').replaceChildren(...CONFIG.letter.map((line) => {
+    const el = document.createElement('p');
+    el.className = 'para';
+    el.textContent = line;
+    return el;
+  }));
   $('#letter-signoff').textContent = CONFIG.letterSignoff;
 }
 
