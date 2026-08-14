@@ -222,6 +222,9 @@ img { max-width: 100%; display: block; }
   align-items: center; justify-content: center;
   text-align: center;
   padding: var(--pad);
+  /* Extra room at the foot so the centred content can't run into the
+     absolutely-positioned "scroll" hint on a short screen. */
+  padding-bottom: calc(var(--pad) + 4.5rem);
   overflow: hidden;
 }
 
@@ -237,7 +240,10 @@ img { max-width: 100%; display: block; }
   50%     { transform: translate(6%, 5%) scale(1.12); }
 }
 
-.hero > *:not(.hero__glow) { position: relative; z-index: 1; }
+/* Lifts the content above the glow. .hero__scroll is excluded because this
+   selector outranks it and would replace its `absolute` with `relative`,
+   which turns its `bottom` into an upward nudge into the buttons. */
+.hero > *:not(.hero__glow):not(.hero__scroll) { position: relative; z-index: 1; }
 
 .hero__kicker {
   font-family: var(--mono); font-size: .8rem; letter-spacing: .3em;
@@ -250,7 +256,9 @@ img { max-width: 100%; display: block; }
 
 .hero__name {
   font-family: var(--serif); font-weight: 900;
-  font-size: clamp(3rem, 15vw, 9rem);
+  /* 15vw broke a 10-letter name mid-word on a phone ("YASHASWI / NI").
+     Sized so it stays on one line down to a 320px screen. */
+  font-size: clamp(2.25rem, 12vw, 9rem);
   line-height: .92; letter-spacing: -.04em;
   background: linear-gradient(115deg, #fff 10%, var(--pink) 45%, var(--violet) 75%, var(--mint));
   -webkit-background-clip: text; background-clip: text;
@@ -269,7 +277,8 @@ img { max-width: 100%; display: block; }
 .hero__actions { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; margin-top: 2.5rem; }
 
 .hero__scroll {
-  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  position: absolute; z-index: 1;
+  bottom: 2rem; left: 50%; transform: translateX(-50%);
   font-family: var(--mono); font-size: .75rem; color: var(--ink-dim);
   letter-spacing: .2em; animation: bob 2s ease-in-out infinite;
 }
