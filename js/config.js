@@ -178,6 +178,121 @@ const CONFIG = {
     4: "Perfect score. You know exactly who you are and you've chosen this. Respect.",
   },
 
+  /* ---------- DAILY COUPLES QUIZ ---------- */
+  // You both answer the same few questions each day. Once you've both
+  // answered, it shows your answers side by side and counts the matches.
+  // Questions change at midnight on `timezone` above. One go each per day.
+  // Send her the link with #daily on the end to skip the intro.
+  //
+  // Write {her} and {him} anywhere in a question or option and they become
+  // the names below — so the same question reads right on both phones.
+  // Avoid "me"/"you" in options: you'd each mean a different person.
+  //
+  // Optional per question:  same: "...", different: "..."  (or one `reply`
+  // for both) — shown after the reveal.
+  //
+  // Add as many questions as you like. Once the bank runs out it loops.
+  // TODO: the best ones are things only the two of you know. Add those.
+
+  dailyQuiz: {
+    perDay: 3,
+    // Day 1. Don't change this once you've started, or the days reshuffle.
+    startDate: "2026-12-13",
+
+    // How each of you shows up on screen.
+    players: { her: "Yashu", him: "Ullas" },
+
+    // Where answers are stored so you can see each other's. Until url and key
+    // are filled in, answers only save on the phone they were made on.
+    // Setup steps: README → "The daily couples quiz". The key is the public
+    // "publishable" (or "anon") key — never paste the secret/service_role key here.
+    database: {
+      url: "https://heshaoxgmjafivhgpnsa.supabase.co",
+      key: "sb_publishable_Uv0D1xGWIG8GOvgq7S5Hzw_4YWbCZZC",
+      // Shared code that ties your answers together. Any random string works;
+      // just don't change it later or your history disappears.
+      room: "502c72f8f321351f53afff72",
+    },
+
+    questions: [
+      {
+        q: "Who said \"I love you\" first?",
+        options: ["{her}", "{him}", "We're still arguing about this"],
+        same: "Settled, then. Finally.",
+        different: "We'll be discussing this.",
+      },
+      {
+        q: "How does {her} actually wake up in the morning?",
+        options: ["An alarm, like a normal person", "{him} calls. Repeatedly.", "She doesn't. Not really."],
+        same: "A hundred calls, minimum.",
+      },
+      {
+        q: "Who's in charge of anything involving numbers?",
+        options: ["{her}", "{him}", "The calculator, and it's losing"],
+      },
+      {
+        q: "{her}'s order, every single time?",
+        options: ["Hot coffee", "Cold coffee", "Tea, like a sensible person"],
+      },
+      {
+        q: "Who falls asleep mid-conversation?",
+        options: ["{her}", "{him}", "Equal"],
+        same: "Four minutes. It's been timed.",
+      },
+      {
+        q: "What is {him} to {her}, officially?",
+        options: ["Her lucky charm", "Her free-consultation patient", "Both, depending on the week"],
+      },
+      {
+        q: "Who's the calm one when something actually goes wrong?",
+        options: ["{her}", "{him}", "Neither. We panic as a team."],
+      },
+      {
+        q: "Who says \"I'm fine\" when they're not?",
+        options: ["{her}", "{him}", "Both of us, constantly"],
+        reply: "Either way, let's both stop.",
+      },
+      {
+        q: "Perfect day together?",
+        options: ["Long drive, no plan", "Food, then a nap", "Home, phones off, talking for hours"],
+      },
+      {
+        q: "Who's going to get their headaches checked this month?",
+        options: ["{her}, she promises", "Next month", "What headaches"],
+        reply: "Book it. It's being asked about.",
+      },
+      {
+        q: "Who's more stubborn?",
+        options: ["{her}", "{him}", "Not answering that"],
+      },
+      {
+        q: "First thing you do when {him} is back?",
+        options: ["Eat", "Go somewhere", "Not let go for a while"],
+        reply: "Soon.",
+      },
+      {
+        q: "Who'd survive longer on a desert island?",
+        options: ["{her}", "{him}", "Neither. Day two, tops."],
+      },
+      {
+        q: "Who replies faster?",
+        options: ["{her}", "{him}", "Depends who's asleep"],
+      },
+      {
+        q: "Who's the better cook?",
+        options: ["{her}", "{him}", "Swiggy"],
+      },
+    ],
+
+    // Verdicts by how many answers matched (out of perDay).
+    results: {
+      0: "Zero matches. Are you two even talking?",
+      1: "One. We'll work on it. Tomorrow, specifically.",
+      2: "Two. Same wavelength, mostly.",
+      3: "Clean sweep. One brain, two phones.",
+    },
+  },
+
   /* ---------- THE UNCLICKABLE BUTTON ---------- */
 
   runaway: {

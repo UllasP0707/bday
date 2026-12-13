@@ -71,6 +71,43 @@ how the giant word breaks across lines.
 
 ---
 
+### The daily couples quiz
+
+You both answer the same few questions each day (`CONFIG.dailyQuiz`). Once
+you've both answered, the page shows your answers side by side and counts the
+matches, plus a streak of days you both played. Questions change at midnight on
+`timezone`. Send the link with `#daily` on the end (`…/bday/#daily`) to skip the
+boot screen and land straight on it.
+
+Each phone asks "Who's playing?" once and remembers. "not you?" under the title
+switches.
+
+**Connecting the two phones (Supabase, free, ~5 minutes).** Until this is done,
+answers only save on the phone they were made on, so you'd never see each
+other's.
+
+1. Sign up at [supabase.com](https://supabase.com) and create a new project
+   (any name, any region near you — Mumbai is fine; save the database password
+   somewhere, you won't need it here).
+2. In the project, open **SQL Editor → New query**, paste all of
+   [`supabase/setup.sql`](supabase/setup.sql), and press **Run**.
+3. Open **Project Settings → API Keys** (or **Connect**). Copy the
+   **Project URL** and the **publishable** key (`sb_publishable_…`; older
+   projects call it the `anon` key).
+4. Paste them into `CONFIG.dailyQuiz.database.url` and `.key`, then push.
+
+Never paste the **secret** / `service_role` key — that one is a master key and
+`config.js` is readable by anyone who opens the site. The publishable key is
+meant to be public: with `setup.sql` it can only read and add quiz answers for
+your room code, never edit or delete them.
+
+Don't change `room` or `startDate` once you've started — `room` ties your
+answers together, and `startDate` decides which questions fall on which day.
+
+Questions: write `{her}` and `{him}` instead of names or "me"/"you", so one
+question reads right on both phones. Add as many as you like; the bank loops
+once it runs out.
+
 ## 2. Preview locally
 
 Just double-click `index.html`. Or, for a proper local server:

@@ -708,3 +708,36 @@ img { max-width: 100%; display: block; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ===========================================================
+   DAILY COUPLES QUIZ (reuses the quiz card styles above)
+   =========================================================== */
+
+.daily__meta {
+  font-family: var(--mono); font-size: .8rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--pink);
+  margin-bottom: .75rem;
+}
+.daily__next   { font-family: var(--mono); font-size: .85rem; color: var(--ink-dim); margin-bottom: 1.25rem; }
+.daily__shared { font-family: var(--mono); font-size: .85rem; color: var(--gold); margin-top: 1rem; min-height: 1.4em; word-break: break-word; }
+.daily__as     { font-family: var(--mono); font-size: .8rem; color: var(--ink-dim); margin: -1.5rem 0 1.5rem; }
+.daily__status { font-family: var(--mono); font-size: .9rem; color: var(--gold); margin-top: 1.5rem; text-align: center; }
+.daily__link {
+  font: inherit; color: var(--mint); background: none; border: 0; padding: 0;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.daily__who { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1.25rem, 4vw, 2rem); text-align: center; }
+.daily__who-btns { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+
+/* Whose pick is whose. Matching answers also get .correct (mint). */
+#daily .opt { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.opt.pick-her:not(.correct) { border-color: var(--pink);   background: rgba(255,92,138,.10); }
+.opt.pick-him:not(.correct) { border-color: var(--violet); background: rgba(163,103,255,.12); }
+.opt__who {
+  margin-left: auto; font-family: var(--mono); font-size: .7rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: .2em .6em; border-radius: 999px; color: #0b0710;
+}
+.opt__who--her { background: var(--pink); }
+.opt__who--him { background: var(--violet); }
+.opt__who + .opt__who { margin-left: 0; }
